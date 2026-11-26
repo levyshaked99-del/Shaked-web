@@ -20,7 +20,7 @@ export function ContactPage() {
 
         <SiteNav fixed />
 
-        <main id="main-content" className="relative mx-auto max-w-[1100px] px-6 pb-8 pt-28 md:px-10 md:pt-32 lg:px-16 lg:pt-36">
+        <main id="main-content" tabIndex={-1} className="relative mx-auto max-w-[1100px] px-6 pb-8 pt-28 md:px-10 md:pt-32 lg:px-16 lg:pt-36">
           <motion.div
             className="max-w-2xl"
             variants={staggerContainer(0.1, 0.05)}

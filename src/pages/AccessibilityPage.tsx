@@ -58,7 +58,7 @@ export function AccessibilityPage() {
       <div className="relative bg-white">
         <SiteNav fixed />
 
-        <main id="main-content" className="relative mx-auto max-w-[760px] px-6 pb-16 pt-28 md:px-10 md:pt-32 lg:px-16 lg:pt-36">
+        <main id="main-content" tabIndex={-1} className="relative mx-auto max-w-[760px] px-6 pb-16 pt-28 md:px-10 md:pt-32 lg:px-16 lg:pt-36">
           <h1 className="text-[clamp(2rem,4vw,2.75rem)] font-extrabold leading-tight tracking-tight text-text">
             הצהרת נגישות
           </h1>

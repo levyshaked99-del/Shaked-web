@@ -1,11 +1,12 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { X } from 'lucide-react'
 import { useEffect, useId, useRef, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useFocusTrap } from '../../hooks/useFocusTrap'
 import { EASE_PREMIUM } from '../../motion/easing'
 import { staggerContainer, staggerItem } from '../../motion/variants'
+import { INSTAGRAM_LABEL, INSTAGRAM_URL } from '../../constants/contact'
+import { InstagramIcon } from '../ContactSection/InstagramIcon'
 import { getNavClickHandler, isNavLinkActive, MOBILE_NAV_LINKS } from './navLinks'
 
 interface MobileMenuProps {
@@ -68,24 +69,16 @@ export function MobileMenu({ open, onClose, menuButtonId }: MobileMenuProps) {
             role="dialog"
             aria-modal="true"
             aria-labelledby={titleId}
-            className="absolute inset-y-0 end-0 flex w-[min(100%,24rem)] max-w-full flex-col bg-white shadow-depth-lg will-change-transform"
+            className="absolute bottom-0 end-0 top-[5.25rem] flex w-[min(100%,24rem)] max-w-full flex-col bg-white shadow-depth-lg will-change-transform"
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ duration: 0.45, ease: EASE_PREMIUM }}
           >
-            <div className="flex items-center justify-between px-6 pb-2 pt-6">
+            <div className="px-8 pb-2 pt-8">
               <span id={titleId} className="text-xs font-semibold tracking-[0.22em] text-muted">
                 תפריט
               </span>
-              <button
-                type="button"
-                aria-label="סגור תפריט"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-black/[0.08] text-text/60 transition-colors duration-300 hover:border-black/[0.12] hover:bg-black/[0.03] hover:text-text"
-                onClick={onClose}
-              >
-                <X size={18} strokeWidth={1.75} aria-hidden />
-              </button>
             </div>
 
             <motion.nav
@@ -169,7 +162,16 @@ export function MobileMenu({ open, onClose, menuButtonId }: MobileMenuProps) {
               </ul>
             </motion.nav>
 
-            <div className="border-t border-black/[0.06] px-8 py-6">
+            <div className="flex flex-col items-center gap-3 border-t border-black/[0.06] px-8 py-6">
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={INSTAGRAM_LABEL}
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full text-muted transition-colors duration-300 hover:text-text"
+              >
+                <InstagramIcon size={16} />
+              </a>
               <p className="text-center text-xs text-muted">שקד לוי · אתרים לעולם העיצוב והשיפוצים</p>
             </div>
           </motion.div>

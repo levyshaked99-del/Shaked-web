@@ -21,11 +21,11 @@ export function LaunchPricingBadge({
       animate={visible ? { opacity: 1, y: 0 } : { opacity: 0, y: 6 }}
       transition={{ duration: 0.45, delay, ease: EASE_PREMIUM }}
     >
-      <span className="inline-flex items-center rounded-full border border-story-yellow/30 bg-story-yellow-soft px-3 py-1 text-[10px] font-semibold tracking-wide text-story-yellow md:text-[11px]">
+      <span className="inline-flex items-center rounded-full border border-story-yellow/40 bg-story-yellow-soft px-3 py-1 text-[10px] font-semibold tracking-wide text-[#92400E] md:text-[11px]">
         מחירי השקה
       </span>
       {showSubtext && (
-        <span className="text-[11px] text-text/45 md:text-xs">מחירי היכרות לתקופת ההשקה</span>
+        <span className="text-[11px] text-muted md:text-xs">מחירי היכרות לתקופת ההשקה</span>
       )}
     </motion.div>
   )

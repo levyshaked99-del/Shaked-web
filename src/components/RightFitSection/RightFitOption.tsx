@@ -22,7 +22,7 @@ export function RightFitOptionButton({ id, label, description, selected, onSelec
     >
       <span className="block text-[0.9375rem] font-semibold text-text">{label}</span>
       {description ? (
-        <span className="mt-1 block text-sm leading-relaxed text-text/55">{description}</span>
+        <span className="mt-1 block text-sm leading-relaxed text-text/65">{description}</span>
       ) : null}
     </button>
   )

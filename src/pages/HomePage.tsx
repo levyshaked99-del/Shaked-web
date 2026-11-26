@@ -16,7 +16,7 @@ export function HomePage() {
   return (
     <>
       <GrainOverlay />
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1}>
         <Hero />
         <WebsiteGrowthSection />
         <WhyUsSection />

@@ -2,10 +2,14 @@ import { motion, useInView } from 'framer-motion'
 import { ArrowLeft } from 'lucide-react'
 import { useRef, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
+import { InstagramIcon } from '../ContactSection/InstagramIcon'
 import {
   CONTACT_EMAIL,
   CONTACT_PHONE,
   CONTACT_PHONE_HREF,
+  INSTAGRAM_HANDLE,
+  INSTAGRAM_LABEL,
+  INSTAGRAM_URL,
 } from '../../constants/contact'
 import { EASE_PREMIUM } from '../../motion/easing'
 import { staggerContainer, staggerItem } from '../../motion/variants'
@@ -196,6 +200,20 @@ export function Footer({ showCta = true }: FooterProps) {
                 <ContactLine href={CONTACT_PHONE_HREF} dir="ltr">
                   {CONTACT_PHONE}
                 </ContactLine>
+              </li>
+              <li className="flex min-h-11 items-center md:min-h-0">
+                <a
+                  href={INSTAGRAM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={INSTAGRAM_LABEL}
+                  dir="ltr"
+                  className="group relative inline-flex max-md:min-h-11 max-md:items-center max-md:justify-center max-md:py-2 items-center gap-2 text-sm text-text/60 transition-colors duration-300 hover:text-text"
+                >
+                  <InstagramIcon size={14} className="text-text/45 transition-colors duration-300 group-hover:text-text" />
+                  {INSTAGRAM_HANDLE}
+                  <span className="absolute -bottom-0.5 right-0 h-px w-0 bg-text/25 transition-all duration-300 group-hover:w-full" aria-hidden />
+                </a>
               </li>
             </ul>
           </motion.div>

@@ -35,12 +35,12 @@ export function ServicePage() {
 
         <SiteNav />
 
-        <main id="main-content" className="relative mx-auto max-w-[900px] px-6 pb-20 pt-28 md:px-10 md:pt-32 lg:px-16 lg:pt-36">
+        <main id="main-content" tabIndex={-1} className="relative mx-auto max-w-[900px] px-6 pb-20 pt-28 md:px-10 md:pt-32 lg:px-16 lg:pt-36">
           <motion.div variants={staggerContainer(0.08, 0.05)} initial="hidden" animate="visible">
             <motion.div variants={staggerItem}>
               <Link
                 to="/services"
-                className="group mb-10 inline-flex items-center gap-2 text-sm font-medium text-text/45 transition-colors hover:text-text/70"
+                className="group mb-10 inline-flex items-center gap-2 text-sm font-medium text-muted transition-colors hover:text-text"
               >
                 <ArrowLeft
                   size={14}
@@ -65,19 +65,19 @@ export function ServicePage() {
 
             <motion.p
               variants={staggerItem}
-              className="mt-6 max-w-xl text-base leading-[1.85] text-text/60 md:text-lg"
+              className="mt-6 max-w-xl text-base leading-[1.85] text-muted md:text-lg"
             >
               {service.subtitle}
             </motion.p>
 
             <motion.div variants={staggerItem} className="mt-10 border-y border-black/[0.06] py-8">
               <p className="text-[1.75rem] font-bold tracking-tight text-text md:text-2xl">{service.price}</p>
-              <p className="mt-2 text-sm text-text/45">{service.priceNote}</p>
+              <p className="mt-2 text-sm text-muted">{service.priceNote}</p>
             </motion.div>
 
             <motion.section variants={staggerItem} className="mt-16">
               <h2 className="text-lg font-bold tracking-tight text-text md:text-xl">למי זה מתאים</h2>
-              <p className="mt-4 text-[0.9375rem] leading-[1.85] text-text/55 md:text-base">{service.idealFor}</p>
+              <p className="mt-4 text-[0.9375rem] leading-[1.85] text-text/65 md:text-base">{service.idealFor}</p>
             </motion.section>
 
             <motion.section variants={staggerItem} className="mt-16">
@@ -101,7 +101,7 @@ export function ServicePage() {
                     className="flex items-center justify-end gap-4 border-b border-black/[0.04] pb-3 text-end last:border-0"
                   >
                     <span className="text-[0.9375rem] text-text/60">{step}</span>
-                    <span className="text-xs font-semibold tabular-nums tracking-widest text-text/25">
+                    <span className="text-xs font-semibold tabular-nums tracking-widest text-muted">
                       {String(i + 1).padStart(2, '0')}
                     </span>
                   </li>
@@ -113,7 +113,7 @@ export function ServicePage() {
               <h2 className="text-[clamp(1.25rem,2.5vw,1.65rem)] font-bold tracking-tight text-text">
                 מוכנים להתחיל?
               </h2>
-              <p className="mx-auto mt-4 max-w-md text-[0.9375rem] leading-relaxed text-text/55">
+              <p className="mx-auto mt-4 max-w-md text-[0.9375rem] leading-relaxed text-text/65">
                 השאירו פרטים ונחזור אליכם לשיחת אפיון ללא התחייבות.
               </p>
               <Link

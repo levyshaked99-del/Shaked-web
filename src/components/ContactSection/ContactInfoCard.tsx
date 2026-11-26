@@ -1,7 +1,9 @@
 import { motion } from 'framer-motion'
 import { Clock, Mail, MapPin, Phone } from 'lucide-react'
+import { INSTAGRAM_LABEL } from '../../constants/contact'
 import { EASE_PREMIUM } from '../../motion/easing'
 import { Reveal } from '../ui/Reveal'
+import { InstagramIcon } from './InstagramIcon'
 import { CONTACT_INFO } from './contactTimelineData'
 
 const ICONS = {
@@ -40,7 +42,8 @@ export function ContactInfoCard() {
             const { icon, label } = item
             const href = 'href' in item ? item.href : undefined
             const isWhatsApp = 'whatsapp' in item && item.whatsapp
-            const Icon = ICONS[icon]
+            const isInstagram = icon === 'instagram'
+            const Icon = isInstagram ? null : ICONS[icon]
 
             const iconShell = (
               <span
@@ -50,22 +53,31 @@ export function ContactInfoCard() {
                     : 'border-black/[0.05] shadow-[0_1px_4px_-1px_rgba(0,0,0,0.04)] group-hover/row:scale-[1.03] group-hover/row:border-black/[0.08] group-hover/row:shadow-depth-sm'
                 }`}
               >
-                <Icon
-                  size={17}
-                  strokeWidth={1.75}
-                  aria-hidden
-                  className={`transition-all duration-300 ${
-                    isWhatsApp
-                      ? 'text-text/45 group-hover/row:text-[#4D7C5F]'
-                      : 'text-text/40 group-hover/row:text-text/55 group-hover/row:-translate-y-px'
-                  }`}
-                />
+                {isInstagram ? (
+                  <InstagramIcon
+                    size={17}
+                    className="text-text/40 transition-all duration-300 group-hover/row:-translate-y-px group-hover/row:text-text/55"
+                  />
+                ) : (
+                  Icon && (
+                    <Icon
+                      size={17}
+                      strokeWidth={1.75}
+                      aria-hidden
+                      className={`transition-all duration-300 ${
+                        isWhatsApp
+                          ? 'text-text/45 group-hover/row:text-[#4D7C5F]'
+                          : 'text-text/40 group-hover/row:text-text/55 group-hover/row:-translate-y-px'
+                      }`}
+                    />
+                  )
+                )}
               </span>
             )
 
             const labelEl = (
               <span
-                dir={icon === 'mail' ? 'ltr' : undefined}
+                dir={icon === 'mail' || isInstagram ? 'ltr' : undefined}
                 className={`text-[0.9375rem] leading-relaxed transition-colors duration-300 ${
                   isWhatsApp ? 'text-text/70 group-hover/row:text-text/85' : 'text-text/65 group-hover/row:text-text/75'
                 }`}
@@ -73,6 +85,23 @@ export function ContactInfoCard() {
                 {label}
               </span>
             )
+
+            if (href && isInstagram) {
+              return (
+                <li key={label}>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={INSTAGRAM_LABEL}
+                    className="group/row relative flex cursor-pointer items-center gap-5"
+                  >
+                    {iconShell}
+                    {labelEl}
+                  </a>
+                </li>
+              )
+            }
 
             if (href && isWhatsApp) {
               return (

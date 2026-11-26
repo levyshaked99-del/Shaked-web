@@ -19,7 +19,7 @@ export function ServicesPage() {
 
         <SiteNav />
 
-        <main id="main-content" className="scroll-smooth">
+        <main id="main-content" tabIndex={-1} className="scroll-smooth">
           <ServicesWebsiteFitSection />
           <ServicesMonthlyServicesSection />
           <ServicesFaqSection />

@@ -46,14 +46,15 @@ export function SiteNav({ animate = true, fixed = false }: SiteNavProps) {
       <motion.header
         className={[
           'inset-x-0 top-0 z-50 w-full px-6 py-5 md:px-10 lg:px-16',
-          menuOpen ? 'z-[120]' : '',
           fixed ? 'fixed left-0 right-0' : 'absolute',
-          fixed
-            ? scrolled
-              ? 'border-b border-black/[0.06] bg-white/82 shadow-[0_1px_0_rgba(0,0,0,0.04)] backdrop-blur-xl backdrop-saturate-150'
-              : 'border-b border-transparent bg-transparent'
-            : '',
-          fixed ? 'transition-[background-color,box-shadow,border-color,backdrop-filter] duration-300 ease-out' : '',
+          menuOpen
+            ? 'z-[120] border-b border-black/[0.06] bg-white'
+            : fixed
+              ? scrolled
+                ? 'border-b border-black/[0.06] bg-white/82 shadow-[0_1px_0_rgba(0,0,0,0.04)] backdrop-blur-xl backdrop-saturate-150'
+                : 'border-b border-transparent bg-transparent'
+              : '',
+          fixed || menuOpen ? 'transition-[background-color,box-shadow,border-color,backdrop-filter] duration-300 ease-out' : '',
         ].join(' ')}
         initial={animate ? { opacity: 0, y: -12 } : false}
         animate={{ opacity: 1, y: 0 }}

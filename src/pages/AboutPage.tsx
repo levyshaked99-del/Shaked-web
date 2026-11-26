@@ -34,7 +34,7 @@ export function AboutPage() {
 
         <SiteNav />
 
-        <main id="main-content" className="relative mx-auto flex min-h-screen max-w-[1100px] items-center justify-center px-6 pb-16 pt-28 md:px-10 md:pt-32 lg:px-16 lg:pb-20 lg:pt-36">
+        <main id="main-content" tabIndex={-1} className="relative mx-auto flex min-h-screen max-w-[1100px] items-center justify-center px-6 pb-16 pt-28 md:px-10 md:pt-32 lg:px-16 lg:pb-20 lg:pt-36">
           <motion.div
             className="w-full max-w-[640px] text-center"
             variants={staggerContainer(0.12, 0.1)}

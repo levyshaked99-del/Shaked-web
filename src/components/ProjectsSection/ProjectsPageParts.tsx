@@ -31,7 +31,7 @@ export function ProjectsHero() {
           פרויקטים נבחרים
         </motion.h1>
         <motion.p
-          className="mx-auto mt-5 max-w-[620px] text-[0.9375rem] leading-[1.85] text-text/60 md:text-base"
+          className="mx-auto mt-5 max-w-[620px] text-[0.9375rem] leading-[1.85] text-muted md:text-base"
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: EASE_PREMIUM, delay: 0.12 }}
@@ -46,7 +46,7 @@ export function ProjectsHero() {
           transition={{ duration: 0.65, delay: 0.2, ease: EASE_PREMIUM }}
           aria-label="נתוני תקציר"
         >
-          <div className="flex flex-wrap items-center justify-center gap-y-4 text-text/65 md:flex-nowrap md:justify-between md:gap-0">
+          <div className="flex flex-wrap items-center justify-center gap-y-4 text-muted md:flex-nowrap md:justify-between md:gap-0">
             {STATS.map((stat, i) => {
               const Icon = stat.icon
               return (
@@ -59,11 +59,11 @@ export function ProjectsHero() {
                   <Icon size={14} strokeWidth={1.5} className="shrink-0 text-story-purple/40" aria-hidden />
                   <div className="text-start leading-snug">
                     {stat.value && (
-                      <span className="me-1.5 font-semibold tabular-nums text-text/70">{stat.value}</span>
+                      <span className="me-1.5 font-semibold tabular-nums text-text">{stat.value}</span>
                     )}
                     <span>{stat.label}</span>
                     {'sub' in stat && stat.sub && (
-                      <span className="mt-0.5 block text-[10px] tracking-wide text-text/65">{stat.sub}</span>
+                      <span className="mt-0.5 block text-[10px] tracking-wide text-muted">{stat.sub}</span>
                     )}
                   </div>
                 </div>

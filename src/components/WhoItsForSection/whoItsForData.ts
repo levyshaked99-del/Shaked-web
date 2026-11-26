@@ -1,3 +1,8 @@
+import architectureImage from '../../assets/who-its-for/architecture.jpg'
+import buildingDesignImage from '../../assets/who-its-for/building-design.jpg'
+import interiorImage from '../../assets/who-its-for/interior.jpg'
+import renovationImage from '../../assets/who-its-for/renovation.jpg'
+
 export interface WhoItsForAudience {
   id: string
   title: string
@@ -18,28 +23,28 @@ export const WHO_ITS_FOR_AUDIENCES: WhoItsForAudience[] = [
     id: 'interior',
     title: 'מעצבי פנים',
     description: 'סטודיואים ומעצבים שמציגים שפה ויזואלית, פרויקטים ותהליך עבודה.',
-    imageSrc: '/images/who-its-for/interior.jpg',
+    imageSrc: interiorImage,
     imageAlt: 'סלון מעוצב עם ריהוט ניטרלי ותאורה טבעית — עיצוב פנים',
   },
   {
     id: 'architecture',
     title: 'אדריכלים',
     description: 'משרדים שצריכים אתר שמשקף תכנון, דיוק ורמת ביצוע גבוהה.',
-    imageSrc: '/images/who-its-for/architecture.jpg',
+    imageSrc: architectureImage,
     imageAlt: 'חזית מבנה מודרני עם קווים גאומטריים — אדריכלות',
   },
   {
     id: 'renovation',
     title: 'קבלנים וחברות שיפוצים',
     description: 'עסקים שמציגים אמינות, היקפים והוכחות עבודה בשטח.',
-    imageSrc: '/images/who-its-for/renovation.jpg',
+    imageSrc: renovationImage,
     imageAlt: 'צוות בטיחות באתר בנייה עם רשתות ברזל — שיפוצים ובנייה',
   },
   {
     id: 'building-design',
     title: 'בנייה ועיצוב',
     description: 'חברות שמשלבות בנייה, פיתוח או מוצר עם זהות מקצועית ברורה.',
-    imageSrc: '/images/who-its-for/building-design.jpg',
+    imageSrc: buildingDesignImage,
     imageAlt: 'מרחב משרדי מודרני עם חומרים ותאורה מעוצבים — בנייה ועיצוב',
   },
 ]

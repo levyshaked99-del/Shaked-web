@@ -32,7 +32,7 @@ export function ProjectsPage() {
 
         <SiteNav />
 
-        <main id="main-content" className="relative scroll-smooth">
+        <main id="main-content" tabIndex={-1} className="relative scroll-smooth">
           <ProjectsHero />
 
           {PROJECTS.map((project, index) => (

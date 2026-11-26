@@ -92,7 +92,7 @@ export function RightFitQuestionnaire() {
             >
               {currentQuestion.heading}
             </h3>
-            <p className="mt-3 text-sm leading-relaxed text-text/55 md:text-[0.9375rem]">
+            <p className="mt-3 text-sm leading-relaxed text-text/65 md:text-[0.9375rem]">
               {currentQuestion.description}
             </p>
 

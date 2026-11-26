@@ -1,5 +1,7 @@
 import {
   CONTACT_EMAIL,
+  INSTAGRAM_HANDLE,
+  INSTAGRAM_URL,
   WHATSAPP_URL,
 } from '../../constants/contact'
 
@@ -24,6 +26,11 @@ export const CONTACT_INFO = [
     label: 'שיחת אפיון ללא התחייבות',
     href: WHATSAPP_URL,
     whatsapp: true,
+  },
+  {
+    icon: 'instagram' as const,
+    label: INSTAGRAM_HANDLE,
+    href: INSTAGRAM_URL,
   },
   { icon: 'clock' as const, label: 'מענה אישי' },
   { icon: 'map' as const, label: 'ישראל' },

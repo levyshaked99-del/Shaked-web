@@ -51,7 +51,7 @@ function MockChrome({ navFilled }: { navFilled: 'wire' | 'muted' | 'text' }) {
           </div>
         )}
         {navFilled === 'text' ? (
-          <span className="text-[6px] font-semibold tracking-wide text-text/55 md:text-[7px]">Studio Mock</span>
+          <span className="text-[6px] font-semibold tracking-wide text-white/90 md:text-[7px]">Studio Mock</span>
         ) : (
           <div
             className={`h-1.5 rounded ${navFilled === 'wire' ? 'w-10 border border-dashed border-black/[0.1]' : 'w-9 bg-black/[0.1]'}`}
@@ -61,7 +61,7 @@ function MockChrome({ navFilled }: { navFilled: 'wire' | 'muted' | 'text' }) {
       <div className="flex gap-1.5 md:gap-2" aria-hidden>
         {navFilled === 'text'
           ? ['שירותים', 'צור קשר'].map((item) => (
-              <span key={item} className="text-[5px] text-text/32 md:text-[6px]">
+              <span key={item} className="text-[5px] text-white/75 md:text-[6px]">
                 {item}
               </span>
             ))
@@ -221,7 +221,7 @@ function PolishMock({ instant, transitionMs, polishActive }: { instant: boolean;
   const settle = instant ? 0 : transitionMs / 1000
 
   return (
-    <div className="absolute inset-0 flex flex-col bg-[#1a1816]" dir="rtl">
+    <div className="absolute inset-0 flex flex-col bg-[#1a1816]" dir="rtl" aria-hidden>
       <MockChrome navFilled="text" />
 
       <div className="relative min-h-0 flex-1 overflow-hidden">
@@ -456,7 +456,7 @@ export function WebsiteBuildShowcase() {
               onClick={() => goToStage(stage.id as BuildStageIndex)}
               className={[
                 'relative rounded-full px-2.5 py-0.5 text-[11px] transition-colors md:px-3 md:py-1 md:text-xs',
-                active ? 'font-semibold text-text' : 'font-medium text-text/45 hover:text-text/65',
+                active ? 'font-semibold text-text' : 'font-medium text-text/60 hover:text-text/75',
               ].join(' ')}
             >
               {active && (

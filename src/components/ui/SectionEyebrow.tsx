@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 
 const EYEBROW_CLASS =
-  'text-xs font-semibold tracking-[0.22em] text-story-purple/75'
+  'text-xs font-semibold tracking-[0.22em] text-story-purple'
 
 type SectionEyebrowProps = {
   children: ReactNode
