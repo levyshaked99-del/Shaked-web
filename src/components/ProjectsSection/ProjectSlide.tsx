@@ -15,7 +15,7 @@ interface ProjectSlideProps {
 const CTA_PRIMARY =
   'inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-accent px-7 py-3 text-sm font-semibold text-white shadow-depth-sm transition-shadow duration-300 hover:shadow-depth-md'
 const CTA_SECONDARY =
-  'inline-flex min-h-[44px] items-center justify-center rounded-full border border-black/[0.1] bg-white px-7 py-3 text-sm font-semibold text-text transition-colors duration-300 hover:border-black/[0.14]'
+  'inline-flex min-h-[44px] items-center justify-center rounded-full border border-black/[0.16] bg-white px-7 py-3 text-sm font-semibold text-text transition-colors duration-300 hover:border-black/[0.2]'
 
 export function ProjectSlide({ project, id, index, onOpenDetails }: ProjectSlideProps) {
   const ref = useRef<HTMLElement>(null)
@@ -43,7 +43,7 @@ export function ProjectSlide({ project, id, index, onOpenDetails }: ProjectSlide
     <motion.div
       className="relative flex flex-col justify-center lg:py-6"
       initial={{ opacity: 0, y: 20 }}
-      animate={inView ? { opacity: 1, y: 0 } : { opacity: 0.55, y: 12 }}
+      animate={inView ? { opacity: 1, y: 0 } : { opacity: 1, y: 12 }}
       transition={{ duration: 0.75, ease: EASE_PREMIUM, delay: 0.1 }}
     >
       <div
@@ -51,19 +51,19 @@ export function ProjectSlide({ project, id, index, onOpenDetails }: ProjectSlide
         aria-hidden
       />
 
-      <span className="inline-flex w-fit rounded-full border border-story-purple/20 bg-white px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#5B21B6]">
+      <span className="inline-flex w-fit rounded-full border border-story-purple/40 bg-white px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#5B21B6]">
         {project.conceptLabel}
       </span>
 
       <h2 className="mt-5 text-[clamp(1.85rem,3.2vw,2.65rem)] font-bold leading-[1.1] tracking-tight text-text">
         {project.title}
       </h2>
-      <p className="mt-2 text-sm text-text/70">{project.industryLine}</p>
+      <p className="mt-2 text-sm text-muted">{project.industryLine}</p>
       <p className="mt-1 text-[11px] font-medium uppercase tracking-[0.1em] text-text">{project.industryEn}</p>
 
-      <p className="mt-6 max-w-md text-[0.9375rem] leading-[1.85] text-text/70">{project.conceptDescription}</p>
+      <p className="mt-6 max-w-md text-[0.9375rem] leading-[1.85] text-muted">{project.conceptDescription}</p>
 
-      <ul className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-medium text-text/65 md:text-xs">
+      <ul className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-medium text-muted md:text-xs">
         {project.capabilities.map((cap, i) => (
           <li key={cap} className="flex items-center gap-2">
             {i > 0 && <span className="text-story-purple/35" aria-hidden>·</span>}
@@ -110,7 +110,9 @@ export function ProjectSlide({ project, id, index, onOpenDetails }: ProjectSlide
         <ProjectPreviewFrame
           imageSrc={project.previewImage}
           title={project.title}
+          alt={project.previewAlt}
           presentation={project.previewPresentation}
+          priority={index === 0}
         />
       </a>
     </motion.div>

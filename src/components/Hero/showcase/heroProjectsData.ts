@@ -17,13 +17,17 @@ const HERO_PREVIEW_FIT: Partial<
   noma: { objectFit: 'contain', objectPosition: 'top center' },
 }
 
-export const HERO_PROJECTS: HeroProject[] = PROJECTS.map(
-  ({ id, number, title, category, previewImage, previewPresentation }) => ({
+const HERO_PROJECT_IDS = new Set(['abnei', 'noma'])
+
+export const HERO_PROJECTS: HeroProject[] = PROJECTS.filter((project) =>
+  HERO_PROJECT_IDS.has(project.id),
+).map(
+  ({ id, number, title, category, previewImage, heroImage, previewPresentation }) => ({
     id,
     number,
     title,
     category,
-    previewImage,
+    previewImage: heroImage ?? previewImage,
     objectFit: previewPresentation.fit,
     objectPosition: previewPresentation.position ?? 'top center',
     ...HERO_PREVIEW_FIT[id],
